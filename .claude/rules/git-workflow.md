@@ -47,13 +47,36 @@ commits touching `plugins/<name>/` since the last tag: `feat` → minor;
 the annotated tag, pushes `main` + tag, and creates the GitHub Release with
 `gh`.
 
-**Deployment is manual.** After a release, the user pastes
-`plugins/<name>/src/*.liquid` (and any settings change) into the plugin on
-trmnl.com, then checks it there. A tag therefore means "this version is what
-runs on TRMNL": release only what is about to be deployed.
+## Deployment (after a release)
+
+A tag means "this version is what runs on TRMNL": release only what is about
+to be deployed. Two ways to deploy, same result:
+
+- **By Claude, through the TRMNL MCP** (`trmnl` plugin, OAuth on the user's
+  account), only when the user asks, and only a released version (from the
+  tag, on a clean `main`):
+  1. Find the instance with `AccountPluginSettingsReadTool` →
+     `listPluginSettings`, matched by name (never store ids in this repo:
+     it is public).
+  2. `AccountMarkupWriteTool` → `writeMarkup`, one call per file:
+     `full.liquid` → `markup_full`, `shared.liquid` → `markup_shared`,
+     `half_horizontal` / `half_vertical` / `quadrant` → `markup_<view>`,
+     `transform.js` → `transform_js`. Send the files unchanged.
+  3. A `settings.yml` change (form fields, strategy, polling URL): show the
+     user the diff and apply it only once they confirm.
+  4. Check: `startPreview` on `markup_full` with `device_model` `v2`
+     (TRMNL X), then `getPreview`; read `getPluginSettingLogs` for errors.
+     Report the result; on a problem, `restoreMarkupVersion` puts the
+     previous version back.
+- **By hand**: the user follows the plugin README's install guide
+  (`npm run copy -- <plugin> <part>`, paste into the editor on trmnl.com).
+
+The deployed version is the one the user then checks on the device.
 
 ## For Claude
 
 - Commit or push only when asked. Never release, tag, force-push or rewrite
   `main` history without an explicit request.
 - Always run the release with `--dry-run` first and show the result.
+- Never write to trmnl.com (markup, settings, playlists, devices) without an
+  explicit request; reading through the MCP is fine.
