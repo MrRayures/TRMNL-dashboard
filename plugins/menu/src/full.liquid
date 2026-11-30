@@ -3,7 +3,7 @@
   - day (default): the day's lunch and snack, its date as heading; on days
     without service, a notice and the next published menu.
   - week: one column per served day of the school week,
-    today's column on a light background.
+    today's column on the title bar's gray (gray-70).
   Footer, both layouts: "Menu du 23 au 27 novembre".
   Merge variables come from transform.js (see README.md).
 {% endcomment %}
@@ -11,10 +11,10 @@
 
 <div class="layout layout--col layout--top">
   {% if display == "week" and week.size > 0 %}
-    {% comment %} Equal columns (grow + basis--0); today's on a light background. {% endcomment %}
+    {% comment %} Equal columns (grow + basis--0); today's on the title bar's gray (gray-70). {% endcomment %}
     <div class="flex flex--row flex--stretch-y gap w--full h--full">
       {% for day in week %}
-        <div class="flex flex--col gap--small flex--left flex--top grow basis--0 p--4 rounded--large{% if day.today %} bg--gray-75{% endif %}" data-overflow="true">
+        <div class="flex flex--col gap--small flex--left flex--top grow basis--0 p--4 rounded--large{% if day.today %} bg--gray-70{% endif %}" data-overflow="true">
           <span class="title title--small font--bold">{{ day.weekday }} {{ day.day }}</span>
           {% if day.lunch.size > 0 %}
             {% render "menu/meal", title: "Déjeuner", courses: day.lunch, compact: true %}
