@@ -8,7 +8,8 @@ paths:
 # Local preview
 
 This repo hosts the plugins' code and previews it locally. **Deployment is
-manual, on trmnl.com.** Keep the tooling light: Node + `vite` + `liquidjs`,
+not automated:** by hand, or by Claude through the TRMNL MCP on request
+(`git-workflow.md`). Keep the tooling light: Node + `vite` + `liquidjs`,
 nothing else. No Docker, Ruby, trmnlp, CI deploy or vendored framework files
 unless the user asks.
 

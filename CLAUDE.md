@@ -2,7 +2,8 @@
 
 Private plugins for a TRMNL X (e-ink, 1040x780 CSS px, 4-bit), built **one
 plugin at a time** in `plugins/<name>/`. This repo only **hosts the code and
-previews it locally**; the user deploys each plugin by hand on trmnl.com.
+previews it locally**; each plugin is deployed to trmnl.com after its release,
+by hand or by Claude through the TRMNL MCP (`.claude/rules/git-workflow.md`).
 Keep it simple: Node + vite + liquidjs, no Docker/Ruby/CI unless asked. One
 scheduled workflow syncs public plugin data (`.claude/rules/data-hosting.md`).
 
@@ -11,7 +12,7 @@ npm install                        # deps + commit-msg hook
 npm run dev                        # http://localhost:5173 → /menu (all views) or /menu/full?bits=1
 npm test                           # transform tests (node --test)
 npm run copy -- menu full          # file to clipboard, to paste on trmnl.com
-npm run release -- menu --dry-run  # version + changelog + tag, then deploy by hand
+npm run release -- menu --dry-run  # version + changelog + tag, then deploy
 ```
 
 Rules live in `.claude/rules/` (workflow, preview, markup, Liquid/data, git).

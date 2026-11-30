@@ -1,8 +1,8 @@
 # Plugin workflow
 
 This repo holds **private TRMNL plugins, built one at a time**. It is for
-writing, previewing and versioning their code; the user deploys each plugin
-by hand on trmnl.com. There is no combined dashboard: TRMNL combines plugins
+writing, previewing and versioning their code; each release is then deployed
+to trmnl.com, by hand or through the TRMNL MCP (`git-workflow.md`). There is no combined dashboard: TRMNL combines plugins
 in mashups itself. Do not add cross-plugin pages or layouts.
 
 ## One plugin, one folder
