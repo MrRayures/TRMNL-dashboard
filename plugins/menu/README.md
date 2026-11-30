@@ -72,7 +72,7 @@ Layouts, picked by the `display` custom field:
 - `day` (default): today's menu under its date. On days without service
   (Wednesday, weekends, holidays) a notice and the next published menu.
 - `week`: one column per served day of the school week,
-  today's column on a light background; on a weekend, next week.
+  today's column on the title bar's gray (`bg--gray-70`); on a weekend, next week.
 
 In both, lunch ("Déjeuner") and snack ("Goûter") are each an `item`
 (partial `menu/meal`), split by a `border--h-75` rule.
