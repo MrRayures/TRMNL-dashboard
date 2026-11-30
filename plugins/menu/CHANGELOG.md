@@ -1,5 +1,11 @@
 # Changelog: menu
 
+## 0.2.1 (2026-11-30)
+
+### Fixes
+
+- use the title bar's gray for today's column in week view (#10) (5fc09dc)
+
 ## 0.2.0 (2026-11-24)
 
 ### Features
