@@ -1,0 +1,16 @@
+{
+  "_comment": "Wednesday with 12 more events: the column hides the overflow behind a +N counter.",
+  "now": "2026-12-01T10:00:00+01:00",
+  "input": {
+    "calendars": [
+      {
+        "name": "Perso",
+        "ics": "inputs/perso.ics"
+      },
+      {
+        "name": "Travail",
+        "ics": "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T080000\nDTEND;TZID=Europe/Paris:20261202T083000\nUID:busy-8\nSUMMARY:Rendez-vous client n°1 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T090000\nDTEND;TZID=Europe/Paris:20261202T093000\nUID:busy-9\nSUMMARY:Rendez-vous client n°2 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T100000\nDTEND;TZID=Europe/Paris:20261202T103000\nUID:busy-10\nSUMMARY:Rendez-vous client n°3 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T110000\nDTEND;TZID=Europe/Paris:20261202T113000\nUID:busy-11\nSUMMARY:Rendez-vous client n°4 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T120000\nDTEND;TZID=Europe/Paris:20261202T123000\nUID:busy-12\nSUMMARY:Rendez-vous client n°5 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T130000\nDTEND;TZID=Europe/Paris:20261202T133000\nUID:busy-13\nSUMMARY:Rendez-vous client n°6 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T140000\nDTEND;TZID=Europe/Paris:20261202T143000\nUID:busy-14\nSUMMARY:Rendez-vous client n°7 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T150000\nDTEND;TZID=Europe/Paris:20261202T153000\nUID:busy-15\nSUMMARY:Rendez-vous client n°8 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T160000\nDTEND;TZID=Europe/Paris:20261202T163000\nUID:busy-16\nSUMMARY:Rendez-vous client n°9 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T170000\nDTEND;TZID=Europe/Paris:20261202T173000\nUID:busy-17\nSUMMARY:Rendez-vous client n°10 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T180000\nDTEND;TZID=Europe/Paris:20261202T183000\nUID:busy-18\nSUMMARY:Rendez-vous client n°11 avec un titre assez long\nEND:VEVENT\nBEGIN:VEVENT\nDTSTART;TZID=Europe/Paris:20261202T190000\nDTEND;TZID=Europe/Paris:20261202T193000\nUID:busy-19\nSUMMARY:Rendez-vous client n°12 avec un titre assez long\nEND:VEVENT\nEND:VCALENDAR\n"
+      }
+    ]
+  }
+}

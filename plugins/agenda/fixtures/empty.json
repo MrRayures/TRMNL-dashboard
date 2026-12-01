@@ -1,0 +1,5 @@
+{
+  "_comment": "A calendar with no event: \"Rien\" in every cell.",
+  "now": "2026-12-01T10:00:00+01:00",
+  "input": { "calendars": [{ "name": "Perso", "ics": "BEGIN:VCALENDAR\nVERSION:2.0\nEND:VCALENDAR\n" }] }
+}

@@ -1,18 +1,49 @@
 # Plugin settings, in TRMNL's private-plugin export format (settings.yml).
-# Keep it in sync with the plugin on trmnl.com; the preview reads `name`
-# (title bar instance name) and `framework_version` (framework CSS/JS loaded).
-# Docs: https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
-#
-# Never commit the private iCal URL: set it in the plugin's form on trmnl.com.
+# Keep it in sync with the plugin on trmnl.com; the preview reads `name`,
+# `framework_version` and the custom fields' defaults.
 ---
-strategy: polling
+# Static, not Polling: TRMNL polling only accepts JSON. run() in
+# transform.js downloads each calendar's .ics itself.
+strategy: static
 no_screen_padding: 'no'
 dark_mode: 'no'
-static_data: ''
+static_data: '{}'
 polling_verb: get
 framework_version: 3.4.7
+# The secret iCal addresses go in the ical_url_* form fields on trmnl.com
+# only. Never write them here: this repository is public.
 polling_url: ''
 polling_headers: ''
 name: Agenda
-description: Agenda de la semaine
+description: La semaine en cours de mes agendas Google, et ce qui vient
 refresh_interval: 60
+custom_fields:
+- keyname: ical_url_1
+  field_type: password
+  name: Agenda 1, adresse iCal secrète
+  description: 'Google Agenda → paramètres de l''agenda → Intégrer l''agenda → Adresse secrète au format iCal.'
+  placeholder: https://calendar.google.com/calendar/ical/…/private-…/basic.ics
+- keyname: name_1
+  field_type: string
+  name: Agenda 1, nom
+  description: Nom court, affiché sous ses événements quand il y a plusieurs agendas.
+  default: Perso
+- keyname: ical_url_2
+  field_type: password
+  name: Agenda 2, adresse iCal secrète
+  description: Facultatif.
+  optional: true
+- keyname: name_2
+  field_type: string
+  name: Agenda 2, nom
+  default: Famille
+  optional: true
+- keyname: ical_url_3
+  field_type: password
+  name: Agenda 3, adresse iCal secrète
+  description: Facultatif.
+  optional: true
+- keyname: name_3
+  field_type: string
+  name: Agenda 3, nom
+  optional: true
