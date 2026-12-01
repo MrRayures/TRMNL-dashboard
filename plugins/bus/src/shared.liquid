@@ -1,0 +1,51 @@
+{% comment %}
+  Partials shared by every view of the bus plugin.
+  bus/line: one followed line: its number in a black badge stretched to the
+    height of its direction and stop, then below, the next departures (the first one bold and
+    larger), or when none is left today, the next one ("Demain à 06:06").
+    Params: line ({ number, headsign, stop, departures[], next_label }).
+  bus/title_bar: bus icon, title on the left, date and refresh time on the
+    right. Params: title, date, time. The icon is an inline SVG: nothing to
+    host.
+{% endcomment %}
+{% template bus/title_bar %}
+  <div class="title_bar">
+    <img class="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 6v6'/%3E%3Cpath d='M15 6v6'/%3E%3Cpath d='M2 12h19.6'/%3E%3Cpath d='M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3'/%3E%3Ccircle cx='7' cy='18' r='2'/%3E%3Cpath d='M9 18h5'/%3E%3Ccircle cx='16' cy='18' r='2'/%3E%3C/svg%3E" alt="" />
+    <span class="title">{{ title }}</span>
+    {% if date != blank %}
+      <span class="instance">{{ date }}{% if time != blank %} · {{ time }}{% endif %}</span>
+    {% endif %}
+  </div>
+{% endtemplate %}
+
+{% template bus/line %}
+  <div class="flex flex--col flex--left flex--center-y gap--medium w--full grow">
+    <div class="flex flex--row flex--stretch-y gap--medium">
+      <div class="flex flex--center bg--black rounded--large px--5">
+        <span class="value value--medium value--tnums text--white">{{ line.number }}</span>
+      </div>
+      <div class="flex flex--col flex--left">
+        <span class="title title--large">{{ line.headsign }}</span>
+        <span class="label">Arrêt {{ line.stop }}</span>
+      </div>
+    </div>
+    {% if line.departures.size > 0 %}
+      <div class="flex flex--row flex--bottom gap--large">
+        {% for time in line.departures %}
+          {% if forloop.first %}
+            <span class="value value--xxxlarge value--tnums font--bold">{{ time }}</span>
+          {% else %}
+            <span class="value value--medium value--tnums">{{ time }}</span>
+          {% endif %}
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="flex flex--col flex--left">
+        <span class="label">Plus de passage aujourd'hui</span>
+        {% if line.next_label != blank %}
+          <span class="value value--large">{{ line.next_label }}</span>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+{% endtemplate %}

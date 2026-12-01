@@ -9,8 +9,11 @@ dark_mode: 'no'
 static_data: ''
 polling_verb: get
 framework_version: 3.4.7
-polling_url: ''
+# Our timetable, built each Monday from the Möbius GTFS by
+# .github/workflows/sync-data.yml; transform.js computes the next departures
+# at each refresh (Europe/Paris).
+polling_url: https://mrrayures.github.io/TRMNL-dashboard/bus.json
 polling_headers: ''
 name: Prochains bus
-description: Prochains passages de bus
+description: Prochains passages des lignes 9 et 3
 refresh_interval: 15

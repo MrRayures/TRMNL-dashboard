@@ -37,7 +37,14 @@ jobs:
       - name: Menu
         run: node scripts/sync/menu.mjs out/menu.json
 
+      - name: Bus
+        if: ${{ !cancelled() }} # a menu failure must not block the bus
+        run: node scripts/sync/bus.mjs out/bus.json
+
+      # Also after a failed sync: the others' files still go out, the failed
+      # one keeps its previous version, and the run is still marked failed.
       - name: Commit if changed
+        if: ${{ !cancelled() }}
         working-directory: out
         run: |
           touch .nojekyll

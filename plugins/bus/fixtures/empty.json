@@ -1,4 +1,5 @@
 {
-  "updated_at": "23:40",
-  "lines": []
+  "_comment": "Polling returned nothing usable: the empty-state message.",
+  "now": "2026-12-01T08:04:00+01:00",
+  "input": {}
 }

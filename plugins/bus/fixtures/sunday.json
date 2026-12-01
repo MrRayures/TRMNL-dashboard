@@ -1,0 +1,5 @@
+{
+  "_comment": "Sunday: line 9 does not run (next: Monday), line 3 runs hourly.",
+  "now": "2026-12-06T10:00:00+01:00",
+  "input": "inputs/mobius-2026-12-01.json"
+}
