@@ -62,7 +62,8 @@ polled data into flat, display-ready variables.
   values; `input` is what polling returns, inline or a path to a real API
   response saved under `fixtures/inputs/` (`.json` is parsed, other files
   such as `.ics` are passed as text; a multi-line string is inline text;
-  trimmed to the fields the
+  in an inline object, any `"inputs/…"` string is replaced by that file the
+  same way; trimmed to the fields the
   transform reads). The README documents the transform output instead.
 - Real data beats invented data: save actual API responses, or the plugin's
   merge variables from trmnl.com once it runs there.

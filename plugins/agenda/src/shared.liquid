@@ -1,0 +1,62 @@
+{% comment %}
+  Partials shared by every view of the agenda plugin.
+  agenda/event: one event, laid out like the menu's courses: an item whose
+    empty .meta draws the bar on the left, then the time line, the title
+    (2 lines max) and the calendar's name as a badge. All-day events have no
+    time and a light gray background. Params: event ({ time, title,
+    calendar }), day (optional "Sam 12", prefixed to the time in À venir),
+    past (true: text in a lighter gray).
+  agenda/day: one cell of the grid: heading (bold for today), then its
+    events, or "Rien"; events that do not fit hide behind a counter. A past
+    day's text is lighter. Params: title, today, past, events[], upcoming
+    (true: the À venir cell, whose events carry day_label).
+  agenda/title_bar: calendar icon, title on the left, the week and today's
+    date on the right. Params: title, week, date. The icon is an inline SVG:
+    nothing to host.
+{% endcomment %}
+{% template agenda/title_bar %}
+  <div class="title_bar">
+    <img class="image" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 2v4'/%3E%3Cpath d='M16 2v4'/%3E%3Crect width='18' height='18' x='3' y='4' rx='2'/%3E%3Cpath d='M3 10h18'/%3E%3C/svg%3E" alt="" />
+    <span class="title">{{ title }}</span>
+    <span class="instance">{% if week != blank %}Semaine {{ week }} · {% endif %}{{ date }}</span>
+  </div>
+{% endtemplate %}
+
+{% template agenda/event %}
+  {% comment %} An .item: the framework's overflow pass only hides .item children. {% endcomment %}
+  {% assign when = event.time %}
+  {% if day != blank %}
+    {% assign when = day %}
+    {% if event.time != blank %}{% assign when = day | append: " · " | append: event.time %}{% endif %}
+  {% endif %}
+  {% if past %}{% assign ink = " text--gray-30" %}{% else %}{% assign ink = "" %}{% endif %}
+  <div class="item w--full{% if event.time == blank %} bg--gray-75 rounded{% endif %}">
+    <div class="meta"></div>
+    <div class="content">
+      {% if when != blank %}
+        <span class="description value--tnums{{ ink }}">{{ when }}</span>
+      {% endif %}
+      <span class="title{{ ink }}" data-clamp="2">{{ event.title }}</span>
+      {% if event.calendar != blank %}
+        <div class="flex flex--row flex--left">
+          <span class="label label--small label--outline{{ ink }}">{{ event.calendar }}</span>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+{% endtemplate %}
+
+{% template agenda/day %}
+  <div class="flex flex--col gap--small flex--left flex--top grow basis--0" data-overflow="true" data-overflow-counter="true">
+    <span class="title {% if today %}font--bold{% else %}font--regular{% endif %}{% if past %} text--gray-30{% endif %}">{{ title }}</span>
+    {% for event in events %}
+      {% if upcoming %}
+        {% render "agenda/event", event: event, day: event.day_label %}
+      {% else %}
+        {% render "agenda/event", event: event, past: past %}
+      {% endif %}
+    {% else %}
+      <span class="description{% if past %} text--gray-30{% endif %}">Rien</span>
+    {% endfor %}
+  </div>
+{% endtemplate %}

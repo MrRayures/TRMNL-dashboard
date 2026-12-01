@@ -1,0 +1,10 @@
+{
+  "_comment": "Tuesday 1 December, 10:00, week of 30 Nov, two calendars: recurrences, exceptions, all-day and multi-day events, À venir.",
+  "now": "2026-12-01T10:00:00+01:00",
+  "input": {
+    "calendars": [
+      { "name": "Perso", "ics": "inputs/perso.ics" },
+      { "name": "Famille", "ics": "inputs/famille.ics" }
+    ]
+  }
+}

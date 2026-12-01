@@ -115,9 +115,18 @@ function loadVariables(dir, fixtureFile, query) {
 
   // A one-line string is a path: .json files are parsed, anything else (.ics,
   // .xml…) is passed as text. A multi-line string is inline text input.
-  const isPath = typeof fixture.input === 'string' && !fixture.input.includes('\n')
-  const inputFile = isPath ? join(dir, 'fixtures', fixture.input) : null
-  const input = inputFile ? (inputFile.endsWith('.json') ? readJson(inputFile) : read(inputFile)) : fixture.input
+  // Inside an inline object, any "inputs/…" string is loaded the same way, so
+  // a scenario can combine several files ({ calendars: [{ ics: "inputs/a.ics" }] }).
+  const load = (value) => {
+    if (typeof value === 'string' && !value.includes('\n') && (value === fixture.input || value.startsWith('inputs/'))) {
+      const file = join(dir, 'fixtures', value)
+      return file.endsWith('.json') ? readJson(file) : read(file)
+    }
+    if (Array.isArray(value)) return value.map(load)
+    if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, load(v)]))
+    return value
+  }
+  const input = load(fixture.input)
   const now = query.get('now') || fixture.now || new Date()
   return { variables: runTransform(read(transformFile), input, now), fieldValues: fixture.settings || {} }
 }

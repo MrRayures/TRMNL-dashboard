@@ -1,0 +1,39 @@
+{% comment %}
+  Agenda, full view: the current week as a 4 x 2 grid of cells (partial
+  agenda/day): Monday to Thursday on top, Friday to Sunday and "À venir"
+  (one-off events of the next two weeks) below. Today's heading is bold,
+  past days are in a lighter gray.
+  Events are laid out like the menu's courses (partial agenda/event).
+  Merge variables come from transform.js (see README.md).
+{% endcomment %}
+<div class="layout layout--col layout--top">
+  {% if available == false %}
+    <div class="flex flex--col flex--left w--full">
+      <span class="title">Agenda indisponible</span>
+      <span class="description">Vérifie les adresses iCal dans les réglages du plugin</span>
+      {% if received != blank %}
+        <span class="description">Reçu : {{ received }}</span>
+      {% endif %}
+    </div>
+
+  {% else %}
+    <div class="flex flex--col gap w--full h--full">
+      <div class="flex flex--row flex--stretch-y gap w--full grow basis--0">
+        {% for day in days limit: 4 %}
+          {% assign title = day.weekday | append: " " | append: day.day %}
+          {% render "agenda/day", title: title, today: day.today, past: day.past, events: day.events %}
+        {% endfor %}
+      </div>
+      <hr class="border--h-75 w--full" />
+      <div class="flex flex--row flex--stretch-y gap w--full grow basis--0">
+        {% for day in days offset: 4 %}
+          {% assign title = day.weekday | append: " " | append: day.day %}
+          {% render "agenda/day", title: title, today: day.today, past: day.past, events: day.events %}
+        {% endfor %}
+        {% render "agenda/day", title: "À venir", events: upcoming, upcoming: true %}
+      </div>
+    </div>
+  {% endif %}
+</div>
+
+{% render "agenda/title_bar", title: trmnl.plugin_settings.instance_name, week: week_label, date: today_label %}
