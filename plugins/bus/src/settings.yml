@@ -1,0 +1,19 @@
+# Plugin settings, in TRMNL's private-plugin export format (settings.yml).
+# Keep it in sync with the plugin on trmnl.com; the preview reads `name`
+# (title bar instance name) and `framework_version` (framework CSS/JS loaded).
+# Docs: https://help.trmnl.com/en/articles/10542599-importing-and-exporting-private-plugins
+---
+strategy: polling
+no_screen_padding: 'no'
+dark_mode: 'no'
+static_data: ''
+polling_verb: get
+framework_version: 3.4.7
+# Our timetable, built each Monday from the Möbius GTFS by
+# .github/workflows/sync-data.yml; transform.js computes the next departures
+# at each refresh (Europe/Paris).
+polling_url: https://mrrayures.github.io/TRMNL-dashboard/bus.json
+polling_headers: ''
+name: Prochains bus
+description: Prochains passages des lignes 9 et 3
+refresh_interval: 15
